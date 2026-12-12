@@ -2,6 +2,7 @@
 package com.automation.base;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -19,36 +20,57 @@ public class BasePage {
     public BasePage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(10)
+                driver, Duration.ofSeconds(10)
         );
     }
 
-    // Click Element
-    protected void click(By locator) {
-        wait.until(ExpectedConditions.elementToBeClickable(locator))
-                .click();
+    // Scroll to an element
+    public void scrollToElement(By locator) {
+
+        WebElement element = wait.until(
+                ExpectedConditions.presenceOfElementLocated(locator)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center', inline:'nearest'});",
+                element
+        );
     }
 
-    // Enter Text
-    protected void sendKeys(By locator, String text) {
+    // Click an element
+    protected void click(By locator) {
+
+        scrollToElement(locator);
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(locator)
+        ).click();
+    }
+
+    // Enter text into an element
+    protected void sendKeys(By locator, String value) {
+
+        scrollToElement(locator);
+
         WebElement element = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(locator)
         );
 
         element.clear();
-        element.sendKeys(text);
+        element.sendKeys(value);
     }
 
-    // Get Element Text
+    // Get element text
     protected String getText(By locator) {
+
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(locator)
         ).getText();
     }
 
-    // Check Element Visibility
+    // Check whether element is displayed
     protected boolean isDisplayed(By locator) {
+
         try {
             return wait.until(
                     ExpectedConditions.visibilityOfElementLocated(locator)
@@ -59,8 +81,9 @@ public class BasePage {
         }
     }
 
-    // Get All Matching Elements
+    // Get multiple elements
     protected List<WebElement> getElements(By locator) {
+
         return wait.until(
                 ExpectedConditions.presenceOfAllElementsLocatedBy(locator)
         );
