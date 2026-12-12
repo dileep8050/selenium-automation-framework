@@ -1,81 +1,144 @@
+
 # Selenium Automation Framework
 
-## Project Overview
+**Technology:** Java 21 | Selenium 4.33.0 | TestNG 7.11.0 | Maven
 
-This project is developed using Java, Selenium WebDriver, TestNG, and Maven.
+## Task Summary
 
-It contains three automation test modules/scenarios:
+| Task | Question | Description | TestNG Group |
+|---|---|---|---|
+| Task 1 | Question 1 | Login Functionality | login |
+| Task 1 | Question 2 | Practice Form Automation | form |
+| Task 1 | Question 3 | Dropdown Handling | dropdown |
+| Task 2 | Question 1 | Amazon Product Search and Dynamic Element Identification | amazon |
+| Task 2 | Question 2 | File Upload and Download | upload, download |
+| Task 2 | Question 3 | JavaScript Alerts Handling | alerts |
 
-1. Login Tests
-2. Practice Form Tests
-3. Select Menu Tests
+## Execution Commands
 
-## Technologies Used
+### Execute All Tests (Default)
 
-- Java 21
-- Selenium 4.33.0
-- TestNG 7.11.0
-- Maven
-- Chrome Browser
-
-## Prerequisites
-
-- Java 21 installed
-- Maven installed
-- Google Chrome installed
-
-## How to Execute Tests
-
-Open the terminal in the project root directory.
-
-### 1. Execute Login Tests
-
-```bash
-mvn clean test -Dgroups=login
+```powershell
+mvn clean test
 ```
 
-### 2. Execute Practice Form Tests
+### Execute Individual Questions
 
-```bash
-mvn clean test -Dgroups=form
+| Task | Question | Command |
+|---|---|---|
+| Task 1 | Question 1 | `mvn clean test "-Dgroups=login"` |
+| Task 1 | Question 2 | `mvn clean test "-Dgroups=form"` |
+| Task 1 | Question 3 | `mvn clean test "-Dgroups=dropdown"` |
+| Task 2 | Question 1 | `mvn clean test "-Dgroups=amazon"` |
+| Task 2 | Question 2 | `mvn clean test "-Dgroups=upload,download"` |
+| Task 2 | Question 3 | `mvn clean test "-Dgroups=alerts"` |
+
+---
+
+# Task 1 – Detailed Questions
+
+## Question 1 – Login Functionality
+
+- Open the login application.
+- Enter username and password.
+- Click the Login button.
+- Verify login functionality.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=login"
 ```
 
-### 3. Execute Select Menu Tests
+## Question 2 – Practice Form Automation
 
-```bash
-mvn clean test -Dgroups=dropdown
+- Enter user details.
+- Select date of birth.
+- Select gender and hobbies.
+- Select state and city.
+- Submit and verify the form.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=form"
 ```
 
-## Test Execution
+## Question 3 – Dropdown Handling
 
-- `mvn clean` cleans the previous build files.
-- `mvn test` executes the TestNG tests.
-- `-Dgroups` specifies which TestNG group to execute.
+- Identify dropdown elements.
+- Select required options.
+- Verify selected values.
 
-## Project Structure
+**Command:**
+```powershell
+mvn clean test "-Dgroups=dropdown"
+```
 
-```text
-selenium-automation-framework
-│
-├── src
-│   ├── main
-│   │   └── java
-│   │       └── com.automation
-│   │           ├── base
-│   │           ├── driver
-│   │           ├── pages
-│   │           └── utils
-│   │
-│   └── test
-│       ├── java
-│       │   └── com.automation
-│       │       ├── base
-│       │       └── tests
-│       │
-│       └── resources
-│           ├── config.properties
-│           └── testng.xml
-│
-├── pom.xml
-└── README.md
+---
+
+# Task 2 – Detailed Questions
+
+## Question 1 – Amazon Product Search
+
+**Application:** https://www.amazon.in/
+
+- Search for a product.
+- Identify the matching product dynamically.
+- Click the product link.
+- Handle the newly opened browser tab.
+- Retrieve product title and URL.
+- Verify the title contains the search text.
+- Verify the product URL belongs to Amazon India.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=amazon"
+```
+
+## Question 2 – File Upload and Download
+
+**Application:** https://demoqa.com/upload-download
+
+**File Upload:**
+- Upload a sample text file.
+- Verify the uploaded file name.
+
+**File Download:**
+- Download the sample file.
+- Save it in the project downloads directory.
+- Verify the downloaded file exists and is not empty.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=upload,download"
+```
+
+## Question 3 – JavaScript Alerts
+
+**Application:** https://demoqa.com/alerts
+
+- Handle a simple alert and click OK.
+- Handle a timer alert and click OK.
+- Handle a confirmation alert and click Cancel.
+- Handle a prompt alert, enter text and click OK.
+- Verify alert messages and results.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=alerts"
+```
+
+---
+
+## Default Maven Configuration
+
+The following TestNG groups are configured by default in `pom.xml`:
+
+```xml
+<groups>login,form,dropdown,amazon,upload,download,alerts</groups>
+```
+
+Running the following command executes all configured test groups:
+
+```powershell
+mvn clean test
 ```

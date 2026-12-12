@@ -1,6 +1,7 @@
 
 package com.automation.base;
 
+import com.automation.utils.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.TimeoutException;
@@ -19,8 +20,13 @@ public class BasePage {
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
+
+        int timeout = Integer.parseInt(
+                ConfigReader.getProperty("explicit.wait")
+        );
+
         this.wait = new WebDriverWait(
-                driver, Duration.ofSeconds(10)
+                driver, Duration.ofSeconds(timeout)
         );
     }
 
@@ -66,6 +72,19 @@ public class BasePage {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(locator)
         ).getText();
+    }
+
+    // Get element attribute
+    protected String getAttribute(By locator, String attribute) {
+
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(locator)
+        ).getAttribute(attribute);
+    }
+
+    // Get current page URL
+    protected String getCurrentUrl() {
+        return driver.getCurrentUrl();
     }
 
     // Check whether element is displayed
