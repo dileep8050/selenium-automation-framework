@@ -18,7 +18,7 @@
         <testng.version>7.11.0</testng.version>
 
         <!-- Default Test Configuration -->
-        <groups>login,form,dropdown,amazon,upload,download,alerts</groups>
+        <groups>login,form,dropdown,amazon,upload,download,alerts,shadow,parallel</groups>
         <browser>chrome</browser>
     </properties>
 
