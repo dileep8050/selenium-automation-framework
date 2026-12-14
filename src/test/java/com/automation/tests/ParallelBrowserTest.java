@@ -14,8 +14,8 @@ public class ParallelBrowserTest {
     @DataProvider(name = "browsers", parallel = true)
     public Object[][] getBrowsers() {
         return new Object[][] {
-//                {"chrome"},
-//                {"firefox"},
+                {"chrome"},
+                {"firefox"},
                 {"edge"}
         };
     }
@@ -27,9 +27,7 @@ public class ParallelBrowserTest {
 
         try {
             driver.manage().window().maximize();
-
-            driver.get(ConfigReader.getProperty("login.url"));
-
+            driver.get(ConfigReader.getProperty("parallel-login.url"));
             LoginPage loginPage = new LoginPage(driver);
 
             loginPage.enterUsername("tomsmith");

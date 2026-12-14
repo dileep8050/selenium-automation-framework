@@ -14,11 +14,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Dependency Versions -->
-        <selenium.version>4.33.0</selenium.version>
+        <selenium.version>4.54.0</selenium.version>
         <testng.version>7.11.0</testng.version>
 
         <!-- Default Test Configuration -->
-        <groups>login,form,dropdown,amazon,upload,download,alerts,shadow,parallel</groups>
+        <groups>login,form,dropdown,amazon,upload,download,alerts,shadow,parallel,scroll</groups>
         <browser>chrome</browser>
     </properties>
 

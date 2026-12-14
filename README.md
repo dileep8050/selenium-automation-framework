@@ -1,4 +1,3 @@
-
 # Selenium Automation Framework
 
 **Technology:** Java 21 | Selenium 4.33.0 | TestNG 7.11.0 | Maven
@@ -13,6 +12,9 @@
 | Task 2 | Question 1 | Amazon Product Search and Dynamic Element Identification | amazon |
 | Task 2 | Question 2 | File Upload and Download | upload, download |
 | Task 2 | Question 3 | JavaScript Alerts Handling | alerts |
+| Task 3 | Question 1 | Shadow DOM Handling | shadow |
+| Task 3 | Question 2 | Parallel Test Execution | parallel |
+| Task 3 | Question 3 | Infinite Scroll Handling | scroll |
 
 ## Execution Commands
 
@@ -32,6 +34,9 @@ mvn clean test
 | Task 2 | Question 1 | `mvn clean test "-Dgroups=amazon"` |
 | Task 2 | Question 2 | `mvn clean test "-Dgroups=upload,download"` |
 | Task 2 | Question 3 | `mvn clean test "-Dgroups=alerts"` |
+| Task 3 | Question 1 | `mvn clean test "-Dgroups=shadow"` |
+| Task 3 | Question 2 | `mvn clean test "-Dgroups=parallel"` |
+| Task 3 | Question 3 | `mvn clean test "-Dgroups=scroll"` |
 
 ---
 
@@ -129,12 +134,55 @@ mvn clean test "-Dgroups=alerts"
 
 ---
 
+# Task 3 – Detailed Questions
+
+## Question 1 – Shadow DOM Handling
+
+- Identify elements inside Shadow DOM.
+- Access Shadow DOM elements using Selenium.
+- Interact with elements inside the Shadow Root.
+- Verify the expected element details.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=shadow"
+```
+
+## Question 2 – Parallel Test Execution
+
+- Configure parallel test execution using TestNG.
+- Execute multiple test methods concurrently.
+- Verify independent browser sessions.
+- Validate test execution results.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=parallel"
+```
+
+## Question 3 – Infinite Scroll Handling
+
+**Application:** https://the-internet.herokuapp.com/infinite_scroll
+
+- Scroll the page using Selenium Actions.
+- Use JavaScript to scroll the page.
+- Validate dynamically loaded content.
+- Load 10 additional paragraphs.
+- Retrieve and print the text of the 10 newly loaded paragraphs.
+
+**Command:**
+```powershell
+mvn clean test "-Dgroups=scroll"
+```
+
+---
+
 ## Default Maven Configuration
 
 The following TestNG groups are configured by default in `pom.xml`:
 
 ```xml
-<groups>login,form,dropdown,amazon,upload,download,alerts</groups>
+<groups>login,form,dropdown,amazon,upload,download,alerts,shadow,parallel,scroll</groups>
 ```
 
 Running the following command executes all configured test groups:

@@ -1,62 +1,57 @@
+
 package com.automation.tests;
 
 import com.automation.base.BaseTest;
 import com.automation.pages.InfiniteScrollPage;
 import com.automation.utils.ConfigReader;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.time.Duration;
 import java.util.List;
 
 public class InfiniteScrollTest extends BaseTest {
 
     @Test(groups = "scroll")
-    public void verifyInfiniteScroll() {
+    public void verifyInfiniteScrollLoadsTenNewParagraphs() {
 
-        getDriver().get(
-                ConfigReader.getProperty("infinite-scroll.url")
+        getDriver().get(ConfigReader.getProperty("infinite-scroll.url"));
+        InfiniteScrollPage infiniteScrollPage = new InfiniteScrollPage(getDriver());
+
+        int initialCount = infiniteScrollPage.getParagraphCount();
+
+        System.out.println("Initial Paragraph Count: " + initialCount);
+
+        infiniteScrollPage.scrollUntilTenNewParagraphsLoaded();
+
+        int finalCount = infiniteScrollPage.getParagraphCount();
+
+        System.out.println("Final Paragraph Count: " + finalCount);
+
+        Assert.assertEquals(
+                finalCount - initialCount,
+                10,
+                "Expected 10 additional paragraphs to load"
         );
 
-        InfiniteScrollPage page = new InfiniteScrollPage(getDriver());
+        List<String> latestParagraphs = infiniteScrollPage.getLatestTenParagraphs(initialCount);
 
-        WebDriverWait wait =
-                new WebDriverWait(getDriver(), Duration.ofSeconds(15));
+        System.out.println("\n========== LATEST 10 PARAGRAPHS ==========");
 
-        int initialCount = page.getParagraphs().size();
-        int expectedCount = initialCount + 10;
+        for (int i = 0; i < latestParagraphs.size(); i++) {
 
-        System.out.println("Initial count: " + initialCount);
+            System.out.println("\n================================");
+            System.out.println("Paragraph " + (i + 1));
+            System.out.println("================================");
 
-        // First scroll using Selenium Actions
-        page.scrollUsingActions();
-
-        // Continue scrolling until 10 new paragraphs load
-        while (page.getParagraphs().size() < expectedCount) {
-
-            int previousCount = page.getParagraphs().size();
-
-            page.scrollUsingJavaScript();
-
-            wait.until(driver ->
-                    page.getParagraphs().size() > previousCount
-            );
-
-            System.out.println(
-                    "Current count: " + page.getParagraphs().size()
-            );
+            System.out.println(latestParagraphs.get(i));
         }
 
-        List<WebElement> paragraphs = page.getParagraphs();
+        System.out.println("\n========== END OF PARAGRAPHS ==========");
 
-        Assert.assertTrue(paragraphs.size() >= expectedCount);
-
-        System.out.println("\n========== Latest 10 Paragraphs ==========");
-
-        for (int i = initialCount; i < expectedCount; i++) {
-            System.out.println(paragraphs.get(i).getText());
-        }
+        Assert.assertEquals(
+                latestParagraphs.size(),
+                10,
+                "Expected to retrieve the latest 10 paragraphs"
+        );
     }
 }
